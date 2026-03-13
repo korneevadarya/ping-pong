@@ -1,0 +1,122 @@
+#:kivy 2.0.0
+
+<PongBall>:
+    size: 50, 50
+    canvas:
+        Color:
+            rgba: 1, 1, 1, 1
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+<PongPaddle>:
+    size: 25, 200
+    canvas:
+        Color:
+            rgba: 1, 1, 1, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<PongGame>:
+    ball: pong_ball
+    player1: player_left
+    player2: player_right
+    winner_label: winner_label
+    restart_btn: restart_btn
+    mode_label: mode_label
+    
+    canvas:
+        Color:
+            rgba: 0.2, 0.2, 0.2, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        Color:
+            rgba: 1, 1, 1, 0.3
+        Rectangle:
+            pos: self.center_x - 2, 0
+            size: 4, self.height
+    
+    # Режим игры
+    Label:
+        id: mode_label
+        text: '2 ИГРОКА'
+        font_size: 20
+        bold: True
+        center_x: root.center_x
+        top: root.top - 10
+        color: 1, 1, 1, 0.6
+    
+    # Счёт игроков
+    Label:
+        font_size: 70
+        bold: True
+        center_x: root.width / 4
+        top: root.top - 30
+        text: str(root.player1.score)
+        color: 1, 1, 1, 0.9
+        
+    Label:
+        font_size: 70
+        bold: True
+        center_x: root.width * 3 / 4
+        top: root.top - 30
+        text: str(root.player2.score)
+        color: 1, 1, 1, 0.9
+    
+    # Мяч
+    PongBall:
+        id: pong_ball
+        center: root.center
+        
+    # Ракетки
+    PongPaddle:
+        id: player_left
+        x: root.x + 10
+        center_y: root.center_y
+        
+    PongPaddle:
+        id: player_right
+        x: root.width - self.width - 10
+        center_y: root.center_y
+    
+    # Экран победы (изначально скрыт)
+    Label:
+        id: winner_label
+        text: ''
+        font_size: 50
+        bold: True
+        size_hint: 1, 0.3
+        pos_hint: {'center_x': 0.5, 'center_y': 0.6}
+        opacity: 0
+        canvas.before:
+            Color:
+                rgba: 0, 0, 0, 0.7
+            Rectangle:
+                pos: self.pos
+                size: self.size
+    
+    Button:
+        id: restart_btn
+        text: 'ИГРАТЬ СНОВА'
+        font_size: 24
+        size_hint: 0.4, 0.1
+        pos_hint: {'center_x': 0.5, 'center_y': 0.35}
+        opacity: 0
+        disabled: True
+        on_press: root.restart_game()
+
+
+<MenuScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.1, 0.1, 0.2, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+
+<GameScreen>:
+    PongGame:
+        id: game
